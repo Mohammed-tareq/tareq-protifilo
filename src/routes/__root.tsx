@@ -1,62 +1,28 @@
 import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { Toaster } from "sonner";
-
+import { ArrowLeft, FileQuestion } from "lucide-react";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { Preloader } from "@/components/Preloader";
-import { Home, FolderKanban, Mail } from "lucide-react";
-
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-background px-4">
-      <div className="absolute inset-0 bg-mesh opacity-50" />
-      <div className="absolute inset-0 grid-bg opacity-30" />
-
-      {/* Matrix-ish falling chars */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-20">
-        {Array.from({ length: 20 }).map((_, i) => (
-          <div
-            key={i}
-            className="absolute top-0 font-mono text-xs text-cyan"
-            style={{
-              left: `${(i / 20) * 100}%`,
-              animation: `scanline ${4 + (i % 5)}s linear ${-i * 0.3}s infinite`,
-            }}
-          >
-            {Array.from({ length: 12 }).map((_, j) => (
-              <div key={j}>{["{", "}", "<", ">", "$", "0", "1", "λ", "/", "*"][((i + j) * 7) % 10]}</div>
-            ))}
+    <div className="mx-auto flex min-h-[65vh] max-w-3xl items-center px-5 py-12 sm:px-10">
+      <div className="ide-panel w-full overflow-hidden">
+        <div className="flex items-center gap-2 border-b border-border bg-editor-tab px-4 py-2 font-mono text-xs text-muted-foreground">
+          <FileQuestion size={14} className="text-syntax-yellow" /> 404.tsx
+        </div>
+        <div className="grid grid-cols-[2.5rem_1fr] gap-4 p-6 sm:p-10">
+          <div className="select-none text-right font-mono text-xs leading-7 text-muted-foreground/70">01<br />02<br />03<br />04</div>
+          <div className="font-mono text-sm leading-7">
+            <p><span className="text-syntax-purple">const</span> <span className="text-syntax-blue">error</span> = <span className="text-syntax-yellow">404</span>;</p>
+            <h1 className="my-5 font-display text-3xl font-semibold text-foreground sm:text-4xl">This page could not be found.</h1>
+            <p className="text-muted-foreground">The requested path does not match a page in this portfolio.</p>
+            <Link to="/" className="mt-7 inline-flex items-center gap-2 rounded border border-border px-3 py-2 text-xs text-foreground transition-colors hover:bg-accent">
+              <ArrowLeft size={14} /> Return to README.md
+            </Link>
           </div>
-        ))}
-      </div>
-
-      <div className="relative z-10 max-w-2xl text-center">
-        <h1
-          className="font-display text-[10rem] font-bold leading-none text-gradient md:text-[14rem]"
-          style={{ textShadow: "3px 0 0 oklch(0.6 0.24 25 / 60%), -3px 0 0 oklch(0.85 0.18 200 / 60%)" }}
-        >
-          <span className="inline-block animate-glitch">404</span>
-        </h1>
-        <h2 className="mt-4 font-display text-2xl font-semibold md:text-3xl">
-          Oops! This page got lost in a merge conflict.
-        </h2>
-        <p className="mt-3 font-mono text-sm text-cyan">
-          <span className="text-muted-foreground">$</span> git status: <span className="text-destructive">page not found</span>
-        </p>
-
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <Link to="/" className="btn-shine inline-flex items-center gap-2 rounded-full bg-aurora px-6 py-3 text-sm font-medium text-background transition-transform hover:scale-105">
-            <Home size={16} /> Go Home
-          </Link>
-          <Link to="/projects" className="inline-flex items-center gap-2 rounded-full border border-border bg-card/40 px-6 py-3 text-sm transition-colors hover:border-cyan hover:text-cyan">
-            <FolderKanban size={16} /> View Projects
-          </Link>
-          <a href="/#contact" className="inline-flex items-center gap-2 rounded-full border border-border bg-card/40 px-6 py-3 text-sm transition-colors hover:border-cyan hover:text-cyan">
-            <Mail size={16} /> Contact Me
-          </a>
         </div>
       </div>
     </div>
@@ -68,15 +34,20 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Mohammed Tareq — Laravel Developer & Full-Stack Engineer" },
-      { name: "description", content: "Cairo-based Laravel & Full-Stack engineer crafting enterprise PHP platforms — Livewire, Filament, Redis, MySQL." },
+      { title: "Mohammed Tareq — Software Engineer" },
+      { name: "description", content: "Software Engineer in Cairo, Egypt, focused on backend engineering, Laravel systems, REST APIs and software architecture." },
       { name: "author", content: "Mohammed Tareq" },
-      { property: "og:title", content: "Mohammed Tareq — Laravel Developer" },
-      { property: "og:description", content: "Enterprise Laravel platforms: e-commerce, POS, real-time systems with clean architecture." },
+      { property: "og:title", content: "Mohammed Tareq — Software Engineer" },
+      { property: "og:description", content: "Backend engineering, system design and software architecture." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:card", content: "summary" },
     ],
-    links: [{ rel: "stylesheet", href: appCss }],
+    links: [
+      { rel: "stylesheet", href: appCss },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -86,13 +57,8 @@ export const Route = createRootRoute({
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="dark">
-      <head>
-        <HeadContent />
-      </head>
-      <body>
-        {children}
-        <Scripts />
-      </body>
+      <head><HeadContent /></head>
+      <body>{children}<Scripts /></body>
     </html>
   );
 }
@@ -100,11 +66,9 @@ function RootShell({ children }: { children: React.ReactNode }) {
 function RootComponent() {
   return (
     <>
-      <Preloader />
-      
       <ScrollProgress />
       <Navbar />
-      <main>
+      <main className="min-h-screen pb-10 pt-20 lg:ml-[268px]">
         <Outlet />
       </main>
       <Footer />

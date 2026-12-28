@@ -1,71 +1,57 @@
-import { motion } from "framer-motion";
+import { BriefcaseBusiness, CalendarDays, MapPin } from "lucide-react";
 import { SectionLabel } from "./About";
 
-const events = [
-  { year: "2025", title: "ITI Training", subtitle: "Full-Stack PHP Laravel Development", desc: "Intensive professional program covering modern Laravel 12, advanced architecture and team workflows.", tags: ["Laravel 12", "Livewire", "Filament"] },
-  { year: "2024", title: "POS System + E-Commerce", subtitle: "Active production builds", desc: "Shipping enterprise-grade systems with real-time inventory, RBAC, OTP auth and multi-language RTL.", tags: ["Laravel", "Filament", "Redis"] },
-  { year: "2024", title: "WE Telecom Training", subtitle: "Full-Stack PHP Laravel", desc: "Hands-on backend specialization with real-world project cycles.", tags: ["PHP 8", "MySQL", "REST"] },
-  { year: "2023", title: "B.Sc. Graduation", subtitle: "Computer & Software Engineering — MUST", desc: "Misr University for Science and Technology. Foundations in CS, software engineering and systems.", tags: ["CS", "Engineering"] },
-  { year: "2023", title: "Blog + Doctor Booking System", subtitle: "Full-stack production projects", desc: "Real-time Pusher notifications, Stripe payments, RBAC, SEO and clean architecture.", tags: ["Laravel", "Stripe", "Pusher"] },
-  { year: "2023", title: "Self-driven mastery", subtitle: "Modern PHP 8 + Front-End — Udemy", desc: "Deep dive into PHP 8 features, OOP patterns, and modern front-end fundamentals.", tags: ["PHP 8", "JS", "CSS"] },
+const responsibilities = [
+  "Build the API layer of a multilingual, multi-payment e-commerce platform in Laravel and PHP, serving web and mobile clients.",
+  "Structure backend code around repository and service layers, keeping business logic separate from controllers and delivery concerns.",
+  "Use Redis caching and server-side data tables to reduce repeated query load on listing and admin screens.",
+  "Integrate external payment providers, coordinate work with mobile and frontend engineers in Jira, and own application deployment through cPanel.",
+  "Contribute PHP code to internal systems on a fully remote team.",
 ];
 
 export function Timeline() {
   return (
-    <section id="timeline" className="relative scroll-mt-24 py-32">
-      <div className="absolute inset-0 grid-bg opacity-20" />
-      <div className="relative mx-auto max-w-6xl px-6">
-        <SectionLabel>04 / Journey</SectionLabel>
-        <h2 className="mb-16 max-w-3xl font-display text-4xl font-bold md:text-6xl">
-          A timeline of <span className="text-gradient">growth</span>.
-        </h2>
-
-        <div className="relative">
-          {/* Vertical line */}
-          <div className="absolute left-4 top-0 h-full w-px bg-gradient-to-b from-violet via-cyan to-gold opacity-50 md:left-1/2 md:-translate-x-1/2" />
-
-          <div className="space-y-12">
-            {events.map((e, i) => {
-              const left = i % 2 === 0;
-              return (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, x: left ? -40 : 40 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: "-80px" }}
-                  transition={{ duration: 0.6 }}
-                  className={`relative grid gap-4 md:grid-cols-2 md:gap-12 ${left ? "" : "md:[direction:rtl]"}`}
-                >
-                  <div className={`md:[direction:ltr] ${left ? "md:text-right" : ""}`}>
-                    <div className="ml-12 md:ml-0">
-                      <div className={`inline-flex items-center gap-2 rounded-full glass px-3 py-1 ${left ? "md:flex-row-reverse" : ""}`}>
-                        <span className="font-mono text-xs text-cyan">{e.year}</span>
-                      </div>
-                      <h3 className="mt-3 font-display text-2xl font-bold">{e.title}</h3>
-                      <p className="font-mono text-xs text-violet">{e.subtitle}</p>
-                      <p className="mt-3 text-sm text-muted-foreground">{e.desc}</p>
-                      <div className={`mt-3 flex flex-wrap gap-1.5 ${left ? "md:justify-end" : ""}`}>
-                        {e.tags.map((t) => (
-                          <span key={t} className="rounded-full border border-border bg-background/60 px-2 py-0.5 font-mono text-[10px] text-muted-foreground">{t}</span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Dot */}
-                  <div className="absolute left-4 top-2 -translate-x-1/2 md:left-1/2">
-                    <div className="relative">
-                      <div className="absolute inset-0 animate-ping rounded-full bg-cyan opacity-40" />
-                      <div className="relative h-4 w-4 rounded-full bg-aurora ring-4 ring-background" />
-                    </div>
-                  </div>
-
-                  <div />
-                </motion.div>
-              );
-            })}
+    <section id="timeline" className="scroll-mt-24 border-b border-border px-4 py-10 sm:px-8 md:py-14">
+      <div className="mx-auto max-w-6xl">
+        <SectionLabel>experience.ts</SectionLabel>
+        <div className="mb-6 flex items-start gap-3">
+          <BriefcaseBusiness size={19} className="mt-1 shrink-0 text-syntax-blue" />
+          <div>
+            <p className="font-mono text-xs text-syntax-comment">// Professional experience</p>
+            <h2 className="mt-1 text-2xl font-semibold text-foreground sm:text-3xl">Backend Developer</h2>
           </div>
         </div>
+
+        <article className="ide-panel overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-editor-tab px-4 py-3">
+            <div>
+              <h3 className="font-medium text-foreground">Meem Market <span className="text-muted-foreground">(FirstSoft)</span></h3>
+              <p className="mt-1 font-mono text-xs text-muted-foreground">Software house and in-house development</p>
+            </div>
+            <span className="inline-flex items-center gap-2 rounded border border-border bg-background px-2.5 py-1 font-mono text-[10px] text-syntax-green">
+              <CalendarDays size={12} /> Jan 2026 – Present
+            </span>
+          </div>
+          <div className="grid gap-5 p-4 sm:p-6 lg:grid-cols-[minmax(0,1fr)_220px]">
+            <ul className="space-y-3">
+              {responsibilities.map((item) => (
+                <li key={item} className="flex gap-3 text-sm leading-6 text-muted-foreground">
+                  <span className="mt-0.5 font-mono text-syntax-blue">›</span><span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <aside className="border-t border-border pt-4 font-mono text-xs text-muted-foreground lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
+              <p className="mb-3 flex items-center gap-2 text-foreground"><MapPin size={13} className="text-syntax-blue" /> Cairo, Egypt</p>
+              <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Core work</p>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {["PHP", "Laravel", "REST APIs", "Redis", "MySQL", "Jira", "cPanel"].map((tag) => (
+                  <span key={tag} className="rounded border border-border bg-background px-2 py-1 text-[10px] text-foreground">{tag}</span>
+                ))}
+              </div>
+              <p className="mt-5 border-t border-border pt-4 leading-5">Three years of professional experience, as stated in the current CV.</p>
+            </aside>
+          </div>
+        </article>
       </div>
     </section>
   );

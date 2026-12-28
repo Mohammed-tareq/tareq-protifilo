@@ -1,51 +1,36 @@
-import { motion } from "framer-motion";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import { SectionLabel } from "./About";
 
+const contacts = [
+  { Icon: Mail, label: "Email", value: "mohtareq1999m@gmail.com", href: "mailto:mohtareq1999m@gmail.com" },
+  { Icon: Phone, label: "Phone", value: "+20 115 141 0813", href: "tel:+201151410813" },
+  { Icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/mohammed-t-603177250", href: "https://www.linkedin.com/in/mohammed-t-603177250/" },
+  { Icon: Github, label: "GitHub", value: "github.com/Mohammed-tareq", href: "https://github.com/Mohammed-tareq" },
+];
+
 export function Contact() {
-  const cards = [
-    { Icon: Mail, label: "Email", value: "mohtareq1999m@gmail.com", href: "mailto:mohtareq1999m@gmail.com" },
-    { Icon: Phone, label: "Phone", value: "+20 115 141 0813", href: "tel:+201151410813" },
-    { Icon: MapPin, label: "Location", value: "Cairo, Egypt", href: "#" },
-  ];
-
   return (
-    <section id="contact" className="relative scroll-mt-24 py-32">
-      <div className="absolute inset-0 bg-mesh opacity-40" />
-      <div className="relative mx-auto max-w-3xl px-6">
-        <SectionLabel>05 / Contact</SectionLabel>
-        <h2 className="mb-16 max-w-3xl font-display text-4xl font-bold md:text-6xl">
-          Let's build something <span className="text-gradient">amazing</span> together.
-        </h2>
-
-        <div className="space-y-4">
-          {cards.map(({ Icon, label, value, href }) => (
-            <motion.a
-              key={label}
-              href={href}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="group flex items-center gap-4 rounded-2xl border border-border bg-card/40 p-5 transition-all hover:-translate-y-1 hover:border-cyan/60 hover:bg-card/70 hover:shadow-[0_15px_40px_-15px_oklch(0.85_0.18_200_/_50%)]"
-            >
-              <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-aurora text-background transition-transform group-hover:scale-110">
-                <Icon size={20} />
-              </div>
-              <div className="min-w-0">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{label}</p>
-                <p className="truncate font-display text-base">{value}</p>
-              </div>
-            </motion.a>
+    <section id="contact" className="scroll-mt-24 px-4 py-10 sm:px-8 md:py-14">
+      <div className="mx-auto max-w-6xl">
+        <SectionLabel>contact.ts</SectionLabel>
+        <div className="mb-6">
+          <p className="font-mono text-xs text-syntax-comment">// Contact information</p>
+          <h2 className="mt-1 text-2xl font-semibold text-foreground sm:text-3xl">Get in touch</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">For professional inquiries, use any of the contact details below.</p>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {contacts.map(({ Icon, label, value, href }) => (
+            <a key={label} href={href} target={label === "Email" || label === "Phone" ? undefined : "_blank"} rel={label === "Email" || label === "Phone" ? undefined : "noreferrer"} className="flex min-w-0 items-center gap-3 rounded border border-border bg-card p-4 transition-colors hover:bg-accent">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded border border-border bg-background text-syntax-blue"><Icon size={16} /></span>
+              <span className="min-w-0">
+                <span className="block font-mono text-[10px] uppercase tracking-wider text-muted-foreground">{label}</span>
+                <span className="mt-1 block truncate text-sm text-foreground">{value}</span>
+              </span>
+            </a>
           ))}
-
-          <div className="rounded-2xl border border-border bg-card/40 p-6">
-            <p className="font-mono text-xs text-muted-foreground">
-              <span className="text-cyan">$</span> status: <span className="text-gold">open to opportunities</span>
-            </p>
-            <p className="mt-2 text-sm text-muted-foreground">
-              I respond within 24 hours. Coffee in Cairo or async on Slack — both work.
-            </p>
-          </div>
+        </div>
+        <div className="mt-3 flex items-center gap-3 rounded border border-border bg-card px-4 py-3 text-sm text-muted-foreground">
+          <MapPin size={16} className="shrink-0 text-syntax-blue" /> Cairo, Egypt
         </div>
       </div>
     </section>

@@ -10,10 +10,12 @@ import { Contact } from "@/components/sections/Contact";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Mohammed Tareq — Laravel Developer & Full-Stack Engineer" },
-      { name: "description", content: "Cairo-based Laravel & Full-Stack engineer building enterprise platforms with Livewire, Filament, Redis & MySQL." },
-      { property: "og:title", content: "Mohammed Tareq — Laravel Developer" },
-      { property: "og:description", content: "Enterprise Laravel platforms: e-commerce, POS, real-time systems with clean architecture." },
+      { title: "Mohammed Tareq — Software Engineer" },
+      { name: "description", content: "Software Engineer in Cairo, Egypt, focused on backend engineering, Laravel systems, REST APIs and software architecture." },
+      { property: "og:title", content: "Mohammed Tareq — Software Engineer" },
+      { property: "og:description", content: "Backend engineering, system design and software architecture." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Index,
@@ -24,10 +26,10 @@ function Index() {
     <>
       <Hero />
       <About />
-      <Skills />
-      <Projects />
-      <Certifications />
       <Timeline />
+      <Projects />
+      <Skills />
+      <Certifications />
       <Contact />
     </>
   );
