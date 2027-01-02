@@ -1,8 +1,8 @@
-import { createRouter, useRouter, Link } from "@tanstack/react-router";
+import { createRouter, useRouter, Link, type ErrorComponentProps } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
 import { Home, RefreshCw, Flame } from "lucide-react";
 
-function DefaultErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function DefaultErrorComponent({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
 
   return (
@@ -44,7 +44,7 @@ function DefaultErrorComponent({ error, reset }: { error: Error; reset: () => vo
           </div>
         </div>
 
-        {error?.message && (
+        {error instanceof Error && error.message && (
           <pre className="mx-auto mt-6 max-h-32 max-w-md overflow-auto rounded-xl border border-destructive/30 bg-destructive/5 p-3 text-left font-mono text-[11px] text-destructive">
             {error.message}
           </pre>
